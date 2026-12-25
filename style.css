@@ -115,3 +115,4 @@ footer { margin-top: 48px; padding: 20px 24px 40px; border-top: 1px solid var(--
   transition: border-color .15s, background .15s;
 }
 .card:hover { text-decoration: none; border-color: var(--accent); background: var(--soft); }
+
