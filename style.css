@@ -1,0 +1,105 @@
+:root {
+  --ink: #1d2433;
+  --muted: #5d6677;
+  --accent: #14376e;
+  --line: #e3e6ec;
+  --bg: #ffffff;
+  --soft: #f5f7fa;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Top navigation ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+}
+.topbar nav { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.brand { font-weight: 600; color: var(--ink); }
+.topbar ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+.topbar ul a { color: var(--muted); }
+.topbar ul a:hover { color: var(--accent); text-decoration: none; }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: 210px 1fr; gap: 40px; align-items: start; padding: 48px 0 16px; }
+.portrait { width: 210px; height: 280px; object-fit: cover; border-radius: 6px; }
+h1 { font-size: 2.3rem; line-height: 1.15; margin: 0; color: var(--accent); font-weight: 600; }
+.native { margin: 2px 0 12px; color: var(--muted); font-style: italic; }
+.role { margin: 0 0 14px; font-weight: 600; }
+.contact { list-style: none; padding: 0; margin: 14px 0; font-size: 16px; }
+.contact span {
+  display: inline-block; width: 72px; color: var(--muted);
+  font-family: Inter, system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: .04em;
+}
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.links a {
+  font-family: Inter, system-ui, sans-serif; font-size: 14px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px;
+}
+.links a:hover { background: var(--soft); text-decoration: none; }
+
+/* ---------- Sections ---------- */
+section { padding-top: 28px; }
+h2 {
+  font-size: 1.5rem; color: var(--accent); font-weight: 600;
+  border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin: 20px 0 16px;
+}
+h3 {
+  font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 26px 0 8px;
+}
+
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { background: var(--soft); border-radius: 4px; padding: 3px 12px; font-size: 16px; }
+
+/* date | content rows */
+table.rows { width: 100%; border-collapse: collapse; }
+table.rows td { padding: 7px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.rows td:first-child {
+  width: 150px; padding-right: 16px; color: var(--muted); white-space: nowrap;
+  font-family: Inter, system-ui, sans-serif; font-size: 14px; padding-top: 10px;
+}
+.meta { display: block; color: var(--muted); font-size: 15px; }
+
+/* publications, newest first */
+.pubs { padding-left: 2.2em; }
+.pubs li { margin-bottom: 12px; }
+.pubs li::marker { color: var(--muted); font-family: Inter, system-ui, sans-serif; font-size: 14px; }
+
+/* teaching terms */
+.term { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.term h4 { margin: 3px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); }
+.term p { margin: 0 0 4px; }
+
+footer { margin-top: 48px; padding: 20px 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; font-family: Inter, system-ui, sans-serif; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .topbar ul { gap: 12px; font-size: 13px; }
+  .brand { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
+  .portrait { width: 160px; height: 213px; }
+  table.rows td:first-child { width: 96px; white-space: normal; }
+  .term { grid-template-columns: 1fr; gap: 4px; }
+}
